@@ -1,7 +1,7 @@
 
 <nav class="navbar navbar-expand-lg   px-3 shadow fixed-top py-2">
     <div class="container-fluid">
-      <a class="navbar-brand text-white" href="#"><i class="fa-solid fa-leaf"></i> ORGANIC</a>
+      <a class="navbar-brand" href="#"><i class="fa-solid fa-leaf"></i> ORGANIC</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <i class="fa-solid fa-list"></i>
             </button>
@@ -42,7 +42,7 @@
         </div>
 
         <div >
-          <button class="btn13" (click)="onClickModel()"><i class="fa-solid fa-cart-shopping"></i>  <span class="badge bg-danger mt-2 p-1 position-absolute" *ngIf="productslength != 0">{{productslength}}</span></button>
+          <button class="btn13" (click)="onClickModel()"><i class="fa-solid fa-cart-shopping"></i>  <span class="cart-badge" *ngIf="productslength != 0">{{productslength}}</span></button>
         </div>
       </div>
 

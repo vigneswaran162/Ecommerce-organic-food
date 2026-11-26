@@ -107,6 +107,19 @@ export class CheckoutComponent {
   steps = ['Address', 'Payment', 'Confirm'];
   currentStep = 0;
 
+  // UI only: switches between the cart view and the full-page checkout view
+  isCheckoutView = false;
+
+  openCheckout() {
+    this.isCheckoutView = true;
+    window.scrollTo(0, 0);
+  }
+
+  backToCart() {
+    this.isCheckoutView = false;
+    window.scrollTo(0, 0);
+  }
+
   nextStep(addressForm: NgForm) {
     if (addressForm.valid) {
       this.GetorderID()

@@ -5,25 +5,27 @@
    ========================================================================== */
 
 /* 1. Tokens ---------------------------------------------------------------- */
+/* Green + black theme. Change the colours here and the whole site follows. */
 :root {
-  --brand: #4cd137;
-  --brand-dark: #3bb82a;
-  --ink: #130f40;
-  --ink-soft: #2f3640;
-  --muted: #808e9b;
-  --danger: #eb3b5a;
+  --brand: #4cd137;          /* primary green */
+  --brand-dark: #218c26;     /* dark green: hover, green text on white */
+  --brand-soft: #eaf8e6;     /* soft green tint */
+  --ink: #171717;            /* black */
+  --ink-soft: #292929;       /* dark gray */
+  --muted: #6b7280;          /* text gray */
+  --danger: #e5484d;
   --surface: #fff;
-  --surface-alt: #f5f6fa;
-  --border: #e4e7ec;
+  --surface-alt: #f7f9f6;    /* page background */
+  --border: #e5e7eb;
 
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
   --radius-pill: 50px;
 
-  --shadow-sm: 0 1px 3px rgba(19, 15, 64, .08);
-  --shadow-md: 0 6px 18px rgba(19, 15, 64, .10);
-  --shadow-lg: 0 14px 34px rgba(19, 15, 64, .16);
+  --shadow-sm: 0 1px 3px rgba(23, 23, 23, .07);
+  --shadow-md: 0 6px 18px rgba(23, 23, 23, .08);
+  --shadow-lg: 0 14px 34px rgba(23, 23, 23, .14);
 
   --space-1: .25rem;
   --space-2: .5rem;
@@ -31,10 +33,20 @@
   --space-4: 1.5rem;
   --space-5: 3rem;
 
-  --nav-h: 64px;
+  --nav-h: 68px;
   --ease: cubic-bezier(.4, 0, .2, 1);
   --t-fast: .18s var(--ease);
   --t-base: .3s var(--ease);
+
+  /* Re-theme Bootstrap's default blue (links, primary buttons, focus ring) */
+  --bs-primary: #4cd137;
+  --bs-primary-rgb: 76, 209, 55;
+  --bs-link-color: #218c26;
+  --bs-link-color-rgb: 33, 140, 38;
+  --bs-link-hover-color: #171717;
+  --bs-link-hover-color-rgb: 23, 23, 23;
+  --bs-focus-ring-color: rgba(76, 209, 55, .25);
+  --swiper-theme-color: #4cd137;
 }
 
 /* 2. Base ------------------------------------------------------------------ */
@@ -54,6 +66,7 @@ html, body {
 body {
   margin: 0;
   overflow-x: hidden;
+  background: var(--surface-alt);
   color: var(--ink-soft);
   -webkit-font-smoothing: antialiased;
 }
@@ -117,7 +130,7 @@ button:disabled {
 
 /* Primary pill button (hero, contact, auth) */
 .btn1 {
-  background-color: #000;
+  background-color: var(--ink);
   border: none;
   font-size: 15px;
   padding: 12px 24px;
@@ -132,38 +145,45 @@ button:disabled {
   background-color: var(--brand);
 }
 
-/* Product card buttons */
+/* Product card buttons: green (Add to Cart) and black (Buy Now), solid, no gradients */
 .btn-2,
 .btn-4 {
   width: 100%;
+  min-height: 42px;
   border: none;
   border-radius: var(--radius-sm);
-  padding: 9px 10px;
+  padding: 0 12px;
   font-size: 12px;
-  font-weight: 600;
-  color: #f1f2f6;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #fff;
 }
 
-.btn-2 { background-color: var(--brand); }
+.btn-2 { background-color: var(--brand); box-shadow: 0 4px 12px rgba(76, 209, 55, .28); }
 .btn-2:hover { background-color: var(--brand-dark); }
 .btn-4 { background-color: var(--ink); }
-.btn-4:hover { background-color: #2a2480; }
+.btn-4:hover { background-color: var(--ink-soft); }
 
 /* Navbar round icon buttons */
 .btn13 {
-  background-color: #000;
-  border: none;
-  font-size: 14px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 10px 15px;
-  border-radius: var(--radius-pill);
-  color: #fff;
-  font-weight: 600;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 15px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--ink);
 }
 
 .btn13:hover {
   background-color: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
 }
 
 /* 4. Hero / auth layouts ---------------------------------------------------- */
@@ -282,61 +302,51 @@ button:disabled {
 
 /* 5. Product cards ---------------------------------------------------------- */
 .box-img {
-  position: relative;
   max-width: 100%;
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
   transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base);
 }
 
-/* Brand accent bar that grows in on hover */
-.box-img::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--brand), #7bed9f);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--t-base);
-}
-
 .box-img:hover {
-  transform: translateY(-6px);
-  border-color: rgba(76, 209, 55, .35);
-  box-shadow: var(--shadow-lg) !important;
+  transform: translateY(-4px);
+  border-color: rgba(76, 209, 55, .55);
+  box-shadow: 0 10px 26px rgba(23, 23, 23, .09) !important;
 }
 
-.box-img:hover::before {
-  transform: scaleX(1);
-}
-
+/* Image container: fixed size, never stretched */
 .box-img img {
-  height: 190px;
+  display: block;
+  height: 210px;
   width: 100%;
+  padding: var(--space-3);
   object-fit: contain;
   border-radius: var(--radius-md);
-  background: radial-gradient(circle at 50% 55%, #ecfae8 0%, rgba(236, 250, 232, 0) 68%);
+  background: var(--surface);
   transition: transform .45s var(--ease);
 }
 
 .box-img:hover img {
-  transform: scale(1.07);
+  transform: scale(1.04);
 }
 
-/* Name */
+/* Name (two lines reserved so cards keep one height) */
 .box-img h5.text-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6em;
   margin: var(--space-3) 0 var(--space-2);
   font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1.3;
   color: var(--ink);
-  letter-spacing: .3px;
 }
 
-/* Quantity description chip + price row */
+/* Weight label + price row */
 .box-img .d-flex.justify-content-between {
   margin-bottom: var(--space-3);
 }
@@ -346,11 +356,11 @@ button:disabled {
   margin: 0;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: var(--surface-alt);
-  color: var(--muted);
+  background: var(--brand-soft);
+  color: var(--brand-dark);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .5px;
+  font-weight: 700;
+  letter-spacing: .4px;
   text-transform: uppercase;
 }
 
@@ -362,7 +372,7 @@ button:disabled {
   color: var(--ink);
 }
 
-/* Quantity stepper */
+/* Quantity selector */
 .box-img .input-box {
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
@@ -375,13 +385,14 @@ button:disabled {
   border-radius: 0;
   background: transparent;
   color: var(--ink);
-  min-height: 34px;
+  min-height: 36px;
+  transition: background-color var(--t-fast), color var(--t-fast);
 }
 
 .box-img .btn-3:hover,
 .box-img .btn-3:active {
-  background: var(--brand);
-  color: #fff;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
 }
 
 .box-img .input-box .form-control {
@@ -398,21 +409,6 @@ button:disabled {
 .box-img .btn-2,
 .box-img .btn-4 {
   margin: 0 !important; /* template uses mx-1 */
-  min-height: 42px;
-  border-radius: var(--radius-md);
-  font-size: 11.5px;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-}
-
-.box-img .btn-2 {
-  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
-  box-shadow: 0 4px 12px rgba(76, 209, 55, .35);
-}
-
-.box-img .btn-4 {
-  background: var(--ink);
-  box-shadow: 0 4px 12px rgba(19, 15, 64, .25);
 }
 
 .box-img .btn-2:active,
@@ -425,8 +421,8 @@ button:disabled {
 }
 
 .search {
-  background-color: var(--surface-alt);
-  border: 1px solid transparent;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
 
@@ -471,17 +467,32 @@ button:disabled {
 /* 7. Footer ---------------------------------------------------------------- */
 footer {
   background: var(--ink);
-  color: #cfd3e6;
+  color: #b4b9c2;
   padding-bottom: var(--space-3);
 }
 
 footer .container,
 footer .container-fluid {
   background: transparent !important; /* beats Bootstrap .bg-light / .bg-dark */
+  padding-bottom: var(--space-3);
 }
 
 footer h5 {
+  margin-bottom: var(--space-3) !important;
   color: #fff;
+  font-weight: 700;
+}
+
+footer h5 i,
+footer .fa-envelope,
+footer .fa-phone,
+footer .fa-brands {
+  color: var(--brand);
+}
+
+footer span,
+footer li {
+  line-height: 1.9;
 }
 
 footer li {
@@ -490,14 +501,40 @@ footer li {
 }
 
 footer a {
-  color: #cfd3e6;
+  color: #b4b9c2;
   text-decoration: none;
-  transition: color var(--t-fast);
+  transition: color var(--t-fast), padding-left var(--t-fast);
 }
 
-footer a:hover,
-footer i:hover {
+footer a:hover {
   color: var(--brand);
+}
+
+footer li a:hover {
+  padding-left: 4px;
+}
+
+footer .fa-brands {
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: transform var(--t-fast), color var(--t-fast);
+}
+
+footer .fa-brands:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+footer .text-center {
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: 13px;
+}
+
+@media (max-width: 767.98px) {
+  footer .col-md-4 {
+    margin-top: var(--space-4) !important;
+  }
 }
 
 /* 8. Overlay & states ------------------------------------------------------- */
@@ -517,7 +554,7 @@ footer i:hover {
 
 /* Skeleton block for loading placeholders */
 .skeleton {
-  background: linear-gradient(90deg, #eceff4 25%, #f6f7fa 37%, #eceff4 63%);
+  background: linear-gradient(90deg, #eceee9 25%, #f7f9f6 37%, #eceee9 63%);
   background-size: 400% 100%;
   animation: skeleton 1.4s ease infinite;
   border-radius: var(--radius-sm);
@@ -569,4 +606,19 @@ footer i:hover {
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Bootstrap primary button re-themed green (used on the admin form) */
+.btn-primary {
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-focus-shadow-rgb: 76, 209, 55;
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
 }

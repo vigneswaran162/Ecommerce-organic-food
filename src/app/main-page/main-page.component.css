@@ -24,11 +24,11 @@
 
 .swiper-button-next,
 .swiper-button-prev {
-  color: #1b1b1b;
+  color: var(--ink);
 }
 
 .swiper-pagination {
-  color: #1b1b1b;
+  color: var(--ink);
 }
 
 @media (max-width: 767.98px) {
