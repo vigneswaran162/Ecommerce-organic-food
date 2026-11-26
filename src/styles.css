@@ -1,30 +1,572 @@
+/* ==========================================================================
+   Global design system
+   1. Tokens   2. Base   3. Buttons   4. Hero / auth layouts   5. Cards
+   6. Cart drawer   7. Footer   8. Overlay & states   9. Toasts   10. Motion
+   ========================================================================== */
 
-*{
-    font-family: "Montserrat", serif;
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+  --brand: #4cd137;
+  --brand-dark: #3bb82a;
+  --ink: #130f40;
+  --ink-soft: #2f3640;
+  --muted: #808e9b;
+  --danger: #eb3b5a;
+  --surface: #fff;
+  --surface-alt: #f5f6fa;
+  --border: #e4e7ec;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 50px;
+
+  --shadow-sm: 0 1px 3px rgba(19, 15, 64, .08);
+  --shadow-md: 0 6px 18px rgba(19, 15, 64, .10);
+  --shadow-lg: 0 14px 34px rgba(19, 15, 64, .16);
+
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+
+  --nav-h: 64px;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --t-fast: .18s var(--ease);
+  --t-base: .3s var(--ease);
 }
 
-.loadimg{
-    width: 50px !important;
+/* 2. Base ------------------------------------------------------------------ */
+* {
+  font-family: "Montserrat", sans-serif;
 }
-html, body { height: 100%; }
-body { margin: 0; font-family: "Montserrat", sans-serif; }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+}
 
+html, body {
+  height: 100%;
+}
 
-.toast {
-    background-color: #323232 !important; /* Dark background */
-    color: #ffffff !important; /* White text */
+body {
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--ink-soft);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+}
+
+h2 {
+  text-transform: capitalize;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Inputs: comfortable touch size, soft focus ring instead of Bootstrap glow */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(76, 209, 55, .2);
+}
+
+/* 3. Buttons --------------------------------------------------------------- */
+.btn1,
+.btn-2,
+.btn-4,
+.btn13,
+.btn-bottom,
+.btn45,
+.checkout {
+  cursor: pointer;
+  transition: transform var(--t-fast), background-color var(--t-fast),
+              box-shadow var(--t-fast), opacity var(--t-fast);
+}
+
+.btn1:hover,
+.btn-2:hover,
+.btn-4:hover,
+.btn13:hover,
+.btn-bottom:hover,
+.checkout:hover:not(:disabled),
+.btn45:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn1:active,
+.btn-2:active,
+.btn-4:active,
+.btn13:active,
+.btn-bottom:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+/* Primary pill button (hero, contact, auth) */
+.btn1 {
+  background-color: #000;
+  border: none;
+  font-size: 15px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.btn1:hover {
+  background-color: var(--brand);
+}
+
+/* Product card buttons */
+.btn-2,
+.btn-4 {
+  width: 100%;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f1f2f6;
+}
+
+.btn-2 { background-color: var(--brand); }
+.btn-2:hover { background-color: var(--brand-dark); }
+.btn-4 { background-color: var(--ink); }
+.btn-4:hover { background-color: #2a2480; }
+
+/* Navbar round icon buttons */
+.btn13 {
+  background-color: #000;
+  border: none;
+  font-size: 14px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 15px;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn13:hover {
+  background-color: var(--brand);
+}
+
+/* 4. Hero / auth layouts ---------------------------------------------------- */
+/* Background images stay in each component's CSS; layout lives here. */
+.img-box,
+.img-box-5,
+.img-box-7 {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  box-sizing: border-box;
+}
+
+.img-box .text-content,
+.img-box-5 .text-content,
+.img-box-7 .text-content {
+  position: relative;
+  padding: var(--space-4);
+  background: rgba(0, 0, 0, .35);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  color: #fff;
+  font-size: clamp(16px, 2.2vw, 24px);
+  max-width: 100%;
+}
+
+.img-box .text-content {
+  max-width: min(90%, 900px);
+}
+
+.img-box .text-content h2 {
+  font-size: clamp(1.25rem, 3.4vw, 2.25rem);
+  line-height: 1.4;
+  margin-bottom: var(--space-4);
+}
+
+/* Glass inputs used on hero/auth pages */
+.contact-input {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, .8);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.contact-input:focus {
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  border-color: var(--brand);
+}
+
+.contact-input::placeholder {
+  color: rgba(255, 255, 255, .85);
+}
+
+.about-contain {
+  text-align: justify;
+  font-size: clamp(11px, 1.6vw, 16px);
+  line-height: 1.7;
+}
+
+/* Section headings */
+.title {
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  position: relative;
+  padding-bottom: var(--space-3);
+}
+
+.title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: var(--space-2) auto 0;
+  border-radius: 3px;
+  background: var(--brand);
+}
+
+/* Category tiles */
+.item-box {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 0;
+  margin-bottom: var(--space-3);
+  cursor: pointer;
+  transition: transform var(--t-base), box-shadow var(--t-base);
+}
+
+.item-box:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.item-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .5s var(--ease);
+}
+
+.item-box:hover img {
+  transform: scale(1.05);
+}
+
+/* 5. Product cards ---------------------------------------------------------- */
+.box-img {
+  position: relative;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base);
+}
+
+/* Brand accent bar that grows in on hover */
+.box-img::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand), #7bed9f);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-base);
+}
+
+.box-img:hover {
+  transform: translateY(-6px);
+  border-color: rgba(76, 209, 55, .35);
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.box-img:hover::before {
+  transform: scaleX(1);
+}
+
+.box-img img {
+  height: 190px;
+  width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 50% 55%, #ecfae8 0%, rgba(236, 250, 232, 0) 68%);
+  transition: transform .45s var(--ease);
+}
+
+.box-img:hover img {
+  transform: scale(1.07);
+}
+
+/* Name */
+.box-img h5.text-center {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .3px;
+}
+
+/* Quantity description chip + price row */
+.box-img .d-flex.justify-content-between {
+  margin-bottom: var(--space-3);
+}
+
+.box-img .d-flex h6 {
+  width: auto !important; /* inline widths in the templates */
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.box-img .d-flex h5 {
+  width: auto !important;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Quantity stepper */
+.box-img .input-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.box-img .btn-3 {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  min-height: 34px;
+}
+
+.box-img .btn-3:hover,
+.box-img .btn-3:active {
+  background: var(--brand);
+  color: #fff;
+}
+
+.box-img .input-box .form-control {
+  background: transparent;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Action buttons */
+.box-img .btn-box {
+  gap: var(--space-2);
+}
+
+.box-img .btn-2,
+.box-img .btn-4 {
+  margin: 0 !important; /* template uses mx-1 */
+  min-height: 42px;
+  border-radius: var(--radius-md);
+  font-size: 11.5px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.box-img .btn-2 {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  box-shadow: 0 4px 12px rgba(76, 209, 55, .35);
+}
+
+.box-img .btn-4 {
+  background: var(--ink);
+  box-shadow: 0 4px 12px rgba(19, 15, 64, .25);
+}
+
+.box-img .btn-2:active,
+.box-img .btn-4:active {
+  transform: scale(.97);
+}
+
+.card {
+  border-radius: var(--radius-lg);
+}
+
+.search {
+  background-color: var(--surface-alt);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+}
+
+/* 6. Cart drawer (used inside <app-navbar>) --------------------------------- */
+.modal-box {
+  position: fixed;
+  top: var(--nav-h);
+  right: 0;
+  bottom: 0;
+  width: min(350px, 100vw);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(105%);
+  visibility: hidden;
+  transition: transform var(--t-base), visibility 0s linear .3s;
+  z-index: 1030;
+  overflow-y: auto;
+}
+
+.modal-box.show {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform var(--t-base), visibility 0s;
+}
+
+.modal-box-contain {
+  max-height: calc(100dvh - var(--nav-h) - 130px);
+  overflow-y: auto;
+}
+
+.btn-bottom {
+  width: 100%;
+  background-color: var(--ink);
+  border: none;
+  color: #fff;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* 7. Footer ---------------------------------------------------------------- */
+footer {
+  background: var(--ink);
+  color: #cfd3e6;
+  padding-bottom: var(--space-3);
+}
+
+footer .container,
+footer .container-fluid {
+  background: transparent !important; /* beats Bootstrap .bg-light / .bg-dark */
+}
+
+footer h5 {
+  color: #fff;
+}
+
+footer li {
+  list-style: none;
+  padding: 2px 0;
+}
+
+footer a {
+  color: #cfd3e6;
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+footer a:hover,
+footer i:hover {
+  color: var(--brand);
+}
+
+/* 8. Overlay & states ------------------------------------------------------- */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--surface);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.loadimg {
+  width: 80px;
+}
+
+/* Skeleton block for loading placeholders */
+.skeleton {
+  background: linear-gradient(90deg, #eceff4 25%, #f6f7fa 37%, #eceff4 63%);
+  background-size: 400% 100%;
+  animation: skeleton 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton {
+  from { background-position: 100% 50%; }
+  to   { background-position: 0 50%; }
+}
+
+/* Tables never force the page wider than the viewport */
+.table-contain {
+  overflow-x: auto;
+}
+
+/* 9. Toasts (toastr) -------------------------------------------------------- */
+#toast-container > div {
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  opacity: .96;
+}
+
+#toast-container > .toast-info {
+  background-color: #000;
+}
+
+#toast-container > .toast-success {
+  background-color: #28a745;
+}
+
+#toast-container > .toast-error {
+  background-color: #dc3545;
+}
+
+@media (max-width: 480px) {
+  #toast-container > div {
+    width: auto;
+    max-width: 92vw;
   }
-  
-  .toast-info {
-    background-color: #000 !important; /* Blue background for info */
+}
+
+/* 10. Motion --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
-  
-  .toast-success {
-    background-color: #28a745 !important; /* Green background for success */
-  }
-  
-  .toast-error {
-    background-color: #dc3545 !important; /* Red background for error */
-  }
-  
+}

@@ -8,7 +8,7 @@ export class ProductsService {
   private APIUrl: string;
   constructor(private http:HttpClient) { }
   private cart:any[] = [];
-  private apiurl:string = 'https://backendvercel-brown.vercel.app/'
+  private apiurl:string = 'https://apibackend-chi.vercel.app/'
   private localurl:string = 'http://localhost:8000/'
   addToCart(product:any): void {
     let storedCart = JSON.parse(localStorage.getItem('cart') || '[]');

@@ -1,1 +1,11 @@
+/* Admin add-products form */
+label {
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+}
 
+@media (max-width: 575.98px) {
+  .btn {
+    min-height: 44px;
+  }
+}

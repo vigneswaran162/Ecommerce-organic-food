@@ -1,57 +1,22 @@
+/* Login page. Shared auth layout, glass inputs and buttons are in src/styles.css */
 
-.img-box-5 {
-    position: relative;
-    width: 100%;
-    height: 100vh; 
-    background: url('/assets/login.jpg') center/cover no-repeat; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+.img-box-5 { background: url('/assets/login.jpg') center/cover no-repeat; }
 
-
-.contact-input{
-    background:none !important;
-    border: 1px solid #fff !important;
-    color: #fff !important;
-    border-radius: 10px !important;
-}
-input:focus{
-    box-shadow:none !important;
-}
-::placeholder{
-    color: #fff !important;
-
+.text-content button:not(.btn1) {
+  font-size: 13px;
+  background-color: transparent;
+  border: none;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 36px;
 }
 
-.text-content {
-    position: relative;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.1); 
-    backdrop-filter: blur(5px); 
-    border-radius: 10px;
-    text-align: center;
-    color: white;
-    font-size: 24px;
+.text-content button:not(.btn1):hover {
+  color: var(--brand);
 }
 
-.btn1{
-    background-color:#000 !important;
-    border: none !important;
-    font-size: 15px !important;
-    padding: 10px 15px !important;
-    border-radius: 50px !important;
-    color: #fff !important;
-    letter-spacing: 2px !important;
-    text-transform: uppercase !important;
-    font-weight: 600 !important;
-}
-p{
-    font-size: 12px !important;
-}
-button{
-    font-size: 14px !important;
-    background-color: transparent !important;
-    border: none !important;
-    color: #fff !important;
+.text-content p {
+  font-size: 12px;
+  margin: 0;
 }

@@ -1,62 +1,60 @@
-.titel1{
-    line-height: 12px !important;
+/* Orders page + order-details modal. Shared overlay/search styles are in src/styles.css */
+
+.titel1 {
+  line-height: 1.2;
 }
 
+.card {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--t-base), transform var(--t-base);
+}
 
-.loading-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background:#fff !important;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 5 !important;
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+h6 {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.btn-dark {
+  border-radius: 40px;
+}
+
+.text-12 {
+  font-size: 12px;
+}
+
+h5 span {
+  font-size: 13px;
+}
+
+table th,
+table td {
+  font-size: 11px;
+}
+
+.Pdf {
+  background-color: var(--danger);
+  padding: 8px;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+}
+
+@media (max-width: 767.98px) {
+  .card .col-md-4 {
+    margin-bottom: var(--space-2);
   }
-  
-.loadimg{
-    width: 80px !important;
 }
-.card-img{
-    width: 50px !important;
-}  
-
-img{
-    width: 120px !important;
-    height: 120px !important;
-}
-h6{
-    font-size: 14px !important;
-}
-
-.btn-dark{
-    border-radius: 40px !important;
-}
-
-span{
-    font-size: 12px !important;
-    line-height: 2px !important;
-}
-
-.text-12{
-    font-size: 12px !important;
-}
-table th ,td{
-    font-size: 10px !important;
-}
-h5 span{
-    font-size: 13px !important;
-}
-
-.Pdf{
-    background-color: #eb3b5a !important;
-    padding: 8px !important;
-    color: #fff !important;
-    border: none !important;
-    border-radius: 5px !important;
-
-}
-
-npm uninstall jspdf jspdf-autotable

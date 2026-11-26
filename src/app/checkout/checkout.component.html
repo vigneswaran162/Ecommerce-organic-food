@@ -1,64 +1,85 @@
-<div class="container-fluid " style="background-color:#576574;">
-    <div class="row checkout-contain d-flex align-items-center justify-content-center" >
-        <div class="col-md-8 order-box shadow">
-            <div class="row">
-                <div class="col-xs-12 col-md-8 cart-box p-sm-2 px-md-3 py-md-4" style="background-color:#ffff;">
-                  <div class="text-contain d-flex align-items-center justify-content-between  ">
-                    <h5 class="xs-mb-2">Shopping <span style="color: #4cd137;">Cart</span></h5>
-                    <h5 class="xs-mb-2">Items <span style="color: #4cd137;">({{productslength}})</span></h5> 
-                  </div>
+<main class="cart-page">
+  <div class="cart-shell">
 
-                  <div class="table-contain p-md-5 p-sm-2">
-                      <table class="table table-responsive">
-                        <tr>
-                          <th>PRODUCT IMAGE</th>
-                          <th>PRODUCT NAME</th>
-                          <th>RATE</th>
-                          <th>QUANTITY</th>
-                          <th>PRICE</th>
-                          <th>REMOVE</th>
-                        </tr>
-                        <tr  *ngFor="let item of CartDetailsDet;let i = index ">
-                            <td> <img [src]="item.ProductImage" class="img-fluid cart-img" alt=""></td>
-                            <td>{{item.ProductName}}</td>
-                            <td>{{item.Rate}}</td>
-                            <td>{{item.CartQuantity}}</td>
-                            <td>₹ {{item.Price}}</td>
-                            <td><i class="fa-solid fa-trash" (click)="removeFromCart(i)"></i></td>
-                        </tr>
-                      </table>
-                      <div *ngIf="productslength === 0" class="alert alert-warning alert-dismissible fade show " role="alert">
-                        Your cart is empty ! <a href="#" class="alert-link mx-2" style="font-size: 12px;font-weight: 400;text-transform: capitalize;">go to home page</a>
-                      </div>
-                  </div>
-                </div>
-                <div class="col-md-4 col-xs-12  cart-box py-4 px-3" style="background-color:#f0f1f3;">
-                   <h5 class="mb-3">Order  <span style="color:#eb3b5a ;">Summary</span></h5> 
-                   <div class="contain-box">
-                     <div class="box mb-md-3 mb-xs-1 d-flex align-items-center justify-content-between p-md-2">
-                        <h6>Order Total:</h6> <h6>{{totalPrice}}</h6>
-                     </div>
-                     <div class="box  mb-md-3 mb-xs-1 d-flex align-items-center justify-content-between p-md-2">
-                        <h6>Promo Code:</h6>  <input  class="form-control form-control-sm" type="text" placeholder="Promo Code" aria-label=".form-control-sm example" style="width: 65%;font-size: 10px;">
-                     </div>
-                     <div class="box  mb-md-3 mb-xs-1 d-flex align-items-center justify-content-between p-md-2">
-                        <h6>Shipping Charges:</h6> <h6>0.00</h6>
-                     </div>
-                     <div class="box  mb-md-3 mb-xs-1 d-flex align-items-center justify-content-between p-md-2">
-                        <h6>Sub Total:</h6> <h6><h6>{{totalPrice}}</h6></h6>
-                     </div>
-                   </div>
-                   <div class="btn-box d-flex align-items-center justify-content-end mt-4">
-                    <button class="checkout" [disabled]="productslength == 0"  data-bs-toggle="modal" data-bs-target="#staticBackdrop">CHECKOUT ITEMS</button>
-                </div>
-            </div>
+    <header class="cart-header">
+      <div>
+        <h1 class="cart-title">Your Shopping Cart</h1>
+        <p class="cart-count">{{productslength}} {{productslength === 1 ? 'item' : 'items'}} in your cart</p>
+      </div>
+      <button type="button" class="continue-link" (click)="homepage()">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Continue Shopping
+      </button>
+    </header>
+
+    <div class="cart-layout">
+
+      <section class="cart-items" aria-label="Cart items">
+        <article class="cart-item" *ngFor="let item of CartDetailsDet; let i = index">
+          <div class="item-media">
+            <img [src]="item.ProductImage" [alt]="item.ProductName">
+          </div>
+
+          <div class="item-info">
+            <h2 class="item-name">{{item.ProductName}}</h2>
+            <p class="item-rate">₹ {{item.Rate}}</p>
+          </div>
+
+          <div class="item-qty">
+            <span class="item-label">Quantity</span>
+            <span class="qty-value">{{item.CartQuantity}}</span>
+          </div>
+
+          <div class="item-total">
+            <span class="item-label">Total</span>
+            <span class="total-value">₹ {{item.Price}}</span>
+          </div>
+
+          <button type="button" class="item-remove" (click)="removeFromCart(i)"
+                  [attr.aria-label]="'Remove ' + item.ProductName" title="Remove item">
+            <i class="fa-solid fa-trash" aria-hidden="true"></i>
+          </button>
+        </article>
+
+        <div *ngIf="productslength === 0" class="cart-empty" role="status">
+          <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+          <h2>Your cart is empty</h2>
+          <p>Looks like you haven't added anything yet.</p>
+          <button type="button" class="btn-primary-solid" (click)="homepage()">Go to home page</button>
         </div>
+      </section>
+
+      <aside class="cart-summary" aria-label="Order summary">
+        <h2 class="summary-title">Order Summary</h2>
+
+        <div class="summary-row">
+          <span>Order Total</span>
+          <span class="summary-value">₹ {{totalPrice}}</span>
+        </div>
+
+        <div class="summary-promo">
+          <label for="promoCode">Promo Code</label>
+          <input id="promoCode" class="form-control" type="text" placeholder="Enter promo code">
+        </div>
+
+        <div class="summary-row">
+          <span>Shipping Charges</span>
+          <span class="summary-value">₹ 0.00</span>
+        </div>
+
+        <div class="summary-row summary-total">
+          <span>Sub Total</span>
+          <span class="summary-value">₹ {{totalPrice}}</span>
+        </div>
+
+        <button type="button" class="checkout" [disabled]="productslength == 0"
+                data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+          Checkout Items
+        </button>
+      </aside>
+
     </div>
-</div>
-
-
-
-
+  </div>
+</main>
 
 <div class="loading-overlay" *ngIf="isLoading">
   <div class="loading-spinner"> <img src="/assets/healthy-food.gif"  class="img-fluid loadimg"></div>
